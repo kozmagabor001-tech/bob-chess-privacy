@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-l="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chess rules for beginners · Bob Chess</title>
+<meta name="description" content="The rules of chess in plain words: how the pieces move, check and checkmate, castling, piece values and five tips for your first game.">
+<link rel="canonical" href="https://gabko.app/bobchess/rules/"><link rel="icon" href="../play/icons/icon.svg">
+<style>
+@font-face{font-family:Cinzel;font-weight:800;font-display:swap;src:url(../play/css/fonts/cinzel-latin-800-normal.woff2)}
+@font-face{font-family:Cinzel;font-weight:800;font-display:swap;src:url(../play/css/fonts/cinzel-latin-ext-800-normal.woff2);unicode-range:U+100-17F}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../play/css/fonts/nunito-latin-400-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:400;font-display:swap;src:url(../play/css/fonts/nunito-latin-ext-400-normal.woff2);unicode-range:U+100-17F}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../play/css/fonts/nunito-latin-800-normal.woff2)}
+@font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(../play/css/fonts/nunito-latin-ext-800-normal.woff2);unicode-range:U+100-17F}
+:root{color-scheme:light;--robe:#a52a22;--deep:#6f1815;--ermine:#fffaf0;--ink:#2a1712;--gold:#ffc53d;--sqd:#ae7b50;--sql:#ecd3a7}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ermine);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+[data-l=en] [lang=hu],[data-l=hu] [lang=en]{display:none!important}
+h1,h2{font-family:Cinzel,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,58px)} h2{font-size:clamp(28px,3.4vw,40px)}
+p{margin:.8em 0;max-width:56ch}
+a{color:inherit} img,svg{max-width:100%;height:auto;display:block}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{width:min(1180px,100% - 40px);margin-inline:auto}
+header{background:var(--robe);color:var(--ermine);position:relative;overflow:hidden}
+nav{display:flex;align-items:center;gap:8px 22px;padding:16px 0;font-weight:800}
+nav b{font:800 21px Cinzel,Georgia,serif;margin-right:auto}
+nav a{text-decoration:none;padding:10px 0} nav a:hover{text-decoration:underline}
+button{font:800 15px Nunito,sans-serif;color:inherit;background:none;border:2px solid currentColor;border-radius:99px;min-height:44px;padding:0 16px;cursor:pointer}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:30px;align-items:center;padding:34px 0 0;position:relative;z-index:1}
+.hero .txt{padding-bottom:120px}
+.hero p{font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:0 28px;border-radius:14px;font-weight:800;font-size:18px;text-decoration:none;background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #b97a0c}
+.btn:hover{transform:translateY(2px);box-shadow:0 3px 0 #b97a0c}
+.btn.o{background:none;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bob{align-self:end;position:relative}
+.bob svg{width:min(440px,100%);margin:0 auto -6px;filter:drop-shadow(0 14px 0 rgba(60,8,6,.28))}
+.say{position:relative;width:fit-content;max-width:330px;margin:0 auto 14px;background:var(--ermine);color:var(--ink);border-radius:18px;padding:13px 18px;font-weight:800;line-height:1.35}
+.say::after{content:"";position:absolute;left:50%;bottom:-13px;border:14px solid transparent;border-top-color:var(--ermine);border-bottom:0;transform:translateX(-50%)}
+.floor{position:absolute;inset:auto 0 0;height:74px;background:conic-gradient(var(--sqd) 25%,var(--sql) 0 50%,var(--sqd) 0 75%,var(--sql) 0) 0 0/74px 74px;border-top:8px solid #5a3a1f}
+.how{padding:clamp(52px,6vw,76px) 0} .row p{font-size:19px}
+.row{display:grid;grid-template-columns:1fr minmax(0,360px);gap:clamp(28px,7vw,110px);align-items:center;margin-top:clamp(48px,5vw,64px)}
+.row:first-child{margin-top:0} .row:nth-child(even){grid-template-columns:minmax(0,360px) 1fr} .row:nth-child(even) .ph{order:-1}
+.ph{border-radius:34px;background:#1b0f0c;padding:10px;box-shadow:16px 18px 0 var(--c);justify-self:center;max-width:340px}
+.ph img{border-radius:25px;aspect-ratio:390/650;object-fit:cover;object-position:top}
+.nums{background:var(--gold);padding:44px 0}
+.nums ul{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.nums b{display:block;font:800 clamp(40px,6vw,64px)/1 Cinzel,Georgia,serif} .nums li{font-weight:800}
+.test{background:var(--deep);color:var(--ermine);padding:clamp(56px,7vw,92px) 0}
+.test .g{display:grid;grid-template-columns:1fr 260px;gap:50px;align-items:center}
+.test ol{padding-left:1.3em;max-width:58ch} .test li{margin:.6em 0} .test li a{color:var(--gold);font-weight:800;overflow-wrap:anywhere}
+footer{background:#4a0f0d;color:var(--ermine);padding:30px 0;font-size:15px}
+footer .w{display:flex;flex-wrap:wrap;gap:8px 28px} footer span:first-child{margin-right:auto}
+@media(max-width:760px){
+ nav a{display:none} .hero{grid-template-columns:1fr;gap:26px;padding-top:14px} .hero .txt{padding-bottom:0} .hero p{font-size:18px}
+ .bob svg{width:min(300px,80%)} .floor{height:44px;background-size:44px 44px} .bob{margin-bottom:0;padding-bottom:36px}
+ .row,.row:nth-child(even){grid-template-columns:1fr} .row:nth-child(even) .ph{order:0} .ph{max-width:290px}
+ .nums ul{grid-template-columns:1fr 1fr} .test .g{grid-template-columns:1fr} .test .g>div:last-child{max-width:180px} .btn{width:100%;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+.doc{padding:clamp(40px,5vw,64px) 0;max-width:760px}.doc h2{margin:1.5em 0 .5em;font-size:clamp(25px,3vw,33px)}.doc p{font-size:18px;max-width:64ch}
+.top{padding:26px 0 56px}.top p{font-size:20px}.end{border-top:2px solid var(--sql);margin-top:48px;padding-top:26px}
+</style>
+</head>
+<body>
+<header><nav class="w"><b><a href="../" style="display:inline">Bob Chess</a></b><button id="lang" type="button"><span lang="en">Magyar</span><span lang="hu">English</span></button></nav>
+<div class="w top"><h1><span lang="en">The rules of chess, made simple</span><span lang="hu">A sakk szabályai, egyszerűen</span></h1><p lang="en">Never played before? Here is everything you need for your first game.</p><p lang="hu">Sosem sakkoztál? Itt minden benne van, ami az első partidhoz kell.</p></div></header>
+<main class="w doc">
+<h2><span lang="en">What is the goal?</span><span lang="hu">Mi a cél?</span></h2>
+<p lang="en">Two players take turns, one with the white pieces and one with the black. White always starts, and you move one piece at a time.</p><p lang="hu">Két játékos játszik: az egyik a világos, a másik a sötét figurákkal. Mindig világos kezd, aztán felváltva léptek, egyszerre egy figurával.</p>
+<p lang="en">You win by <b>checkmate</b>: attacking the enemy king so that it has no way out. The king is never actually captured. The game ends with the mate.</p><p lang="hu">Az nyer, aki <b>mattot</b> ad: úgy támadja meg az ellenfél királyát, hogy az már sehogyan sem menekülhet. A királyt soha nem ütik le, a parti a mattal véget ér.</p>
+<h2><span lang="en">Setting up the board</span><span lang="hu">Így állítsd fel a táblát</span></h2>
+<p lang="en">Each player has a light square in the bottom right corner. On the back row, from the outside in, stand a rook, a knight and a bishop on both sides, with the queen and king in the middle.</p><p lang="hu">A jobb alsó sarokban mindkét játékosnak világos mező van. A hátsó sorban kívülről befelé bástya, huszár, futó áll mindkét oldalon, középen pedig a vezér és a király.</p>
+<p lang="en">An easy way to remember it: the queen starts on her own colour. The white queen stands on a light square, the black queen on a dark one. The pawns line up in front of everyone else.</p><p lang="hu">Könnyű megjegyezni: a vezér a saját színén kezd. A világos vezér világos mezőn, a sötét vezér sötét mezőn áll. A gyalogok a többiek előtt sorakoznak.</p>
+<h2><span lang="en">How do the pieces move?</span><span lang="hu">Hogyan lépnek a figurák?</span></h2>
+<p lang="en"><b>Pawn:</b> one square forward, or two from its starting square. It captures only diagonally, one square ahead.</p><p lang="hu"><b>Gyalog:</b> egy mezőt lép előre, a kiinduló helyéről kettőt is léphet. Ütni viszont csak átlósan tud, egy mezőt előre.</p>
+<p lang="en"><b>Rook:</b> any distance in a straight line, forwards, backwards or sideways.</p><p lang="hu"><b>Bástya:</b> egyenes vonalban, bármennyit, előre, hátra és oldalra.</p>
+<p lang="en"><b>Bishop:</b> any distance diagonally, so it stays on squares of one colour all game.</p><p lang="hu"><b>Futó:</b> átlósan, bármennyit. Ezért egész partiban ugyanolyan színű mezőkön marad.</p>
+<p lang="en"><b>Queen:</b> any distance, straight or diagonal. She is the strongest piece.</p><p lang="hu"><b>Vezér:</b> egyenesen és átlósan is, bármennyit. Ő a legerősebb figura.</p>
+<p lang="en"><b>Knight:</b> jumps in an L shape: two squares straight, one to the side. It is the only piece that can jump over others.</p><p lang="hu"><b>Huszár:</b> L alakban ugrik: kettőt egyenesen, egyet oldalra. Csak ő ugorhat át más figurákat.</p>
+<p lang="en"><b>King:</b> one square in any direction, but never onto a square that is under attack.</p><p lang="hu"><b>Király:</b> bármerre léphet, de csak egy mezőt, és soha nem léphet támadott mezőre.</p>
+<p lang="en">If an enemy piece stands where you can move, you may capture it: take it off the board and put your piece in its place.</p><p lang="hu">Ha az ellenfél figurája olyan mezőn áll, ahová léphetsz, leütheted: leveszed a tábláról, és a helyére állsz.</p>
+<h2><span lang="en">Check, checkmate, stalemate</span><span lang="hu">Sakk, matt, patt</span></h2>
+<p lang="en"><b>Check:</b> a king is under attack. You must deal with it at once: move the king, block with another piece, or capture the attacker.</p><p lang="hu"><b>Sakk:</b> valaki megtámadta a királyt. Ezt azonnal el kell hárítani: elléphetsz a királlyal, közbeállíthatsz egy figurát, vagy leütheted a támadót.</p>
+<p lang="en"><b>Checkmate:</b> it is check and none of those help. The game is over.</p><p lang="hu"><b>Matt:</b> sakk van, és egyik megoldás sem segít. Vége a partinak.</p>
+<p lang="en"><b>Stalemate:</b> there is no check, but the player to move has no legal move at all. That is a draw, so watch out for it even when you are winning!</p><p lang="hu"><b>Patt:</b> nincs sakk, de a soron következő játékos semmit sem tud szabályosan lépni. Ez döntetlen, ezért nyerő állásban is figyelj rá!</p>
+<p lang="en">It is also a draw if the same position comes up three times and a player claims it, or if neither side has enough pieces left to give mate, for example when only the two kings remain.</p><p lang="hu">Döntetlen az is, ha ugyanaz az állás háromszor előfordul, és ezt valamelyik játékos kéri, vagy ha egyik félnek sincs elég figurája a matthoz, például csak a két király maradt.</p>
+<h2><span lang="en">Three special moves</span><span lang="hu">Három különleges lépés</span></h2>
+<p lang="en"><b>Castling:</b> the king moves two squares towards a rook and the rook hops to its other side. It is allowed only if neither has moved yet, the squares between them are empty, and the king is not in check, does not pass through an attacked square and does not land on one.</p><p lang="hu"><b>Sáncolás:</b> a király két mezőt lép a bástya felé, a bástya pedig átugrik a másik oldalára. Csak akkor szabad, ha még egyikük sem lépett, üres köztük a sor, és a király nincs sakkban, nem halad át támadott mezőn, és nem is érkezik oda.</p>
+<p lang="en"><b>Promotion:</b> a pawn that reaches the far end of the board immediately becomes another piece. A queen is almost always the right choice.</p><p lang="hu"><b>Átváltozás:</b> ha a gyalog eléri a tábla túlsó végét, azonnal másik figura lesz belőle. Szinte mindig vezért érdemes kérni.</p>
+<p lang="en"><b>En passant:</b> if an enemy pawn moves two squares and lands right beside yours, you can capture it as if it had moved only one. But only on the very next move!</p><p lang="hu"><b>Menet közbeni ütés:</b> ha egy gyalog kettőt lép, és a te gyalogod mellé érkezik, úgy ütheted le, mintha csak egyet lépett volna. De csak rögtön a következő lépésben!</p>
+<h2><span lang="en">What are the pieces worth?</span><span lang="hu">Melyik figura mennyit ér?</span></h2>
+<p lang="en">A rough guide: pawn 1, knight 3, bishop 3, rook 5, queen 9. The king has no value, because without him there is no game.</p><p lang="hu">Nagyjából így számolhatsz: gyalog 1, huszár 3, futó 3, bástya 5, vezér 9 pont. A király nem ér pontot, mert nélküle nincs játék.</p>
+<p lang="en">This helps before a trade. A bishop for a knight is about even, but a queen for a rook is a bad deal unless you win something else as well.</p><p lang="hu">Ez csere előtt segít. Huszárért futót adni nagyjából egyforma, vezért adni egy bástyáért viszont rossz üzlet, hacsak nem nyersz vele mást is.</p>
+<h2><span lang="en">Bob’s five tips for your first game</span><span lang="hu">Bob öt tanácsa az első partidhoz</span></h2>
+<p lang="en"><b>1. Start with a middle pawn.</b> From the centre your pieces reach more squares, and you open the way for a bishop and the queen.</p><p lang="hu"><b>1. Kezdj egy középső gyaloggal.</b> Középről a figuráid több mezőt érnek el, és utat nyitsz a futónak meg a vezérnek.</p>
+<p lang="en"><b>2. Bring out your knights and bishops.</b> They are no help sitting on the back row.</p><p lang="hu"><b>2. Hozd ki a huszárokat és a futókat.</b> A hátsó sorban állva nem segítenek.</p>
+<p lang="en"><b>3. Castle early.</b> A king in the middle is easier to attack.</p><p lang="hu"><b>3. Sáncolj korán.</b> Középen a királyt könnyebb megtámadni.</p>
+<p lang="en"><b>4. Before you move, check what your opponent can capture.</b> This is how beginners lose most of their pieces.</p><p lang="hu"><b>4. Lépés előtt nézd meg, mit üthet le az ellenfél.</b> A kezdők a legtöbb figurát így veszítik el.</p>
+<p lang="en"><b>5. Do not rush your queen out.</b> If she comes out too early she gets chased around while your opponent brings out more pieces.</p><p lang="hu"><b>5. Ne siess a vezérrel.</b> Ha túl korán kijön, az ellenfél kergetni kezdi, és közben ő egyre több figurát hoz játékba.</p>
+<div class="end"><p lang="en">Reading is good, playing is better. Bob shows you all of this step by step on a real board.</p><p lang="hu">Olvasni jó, játszani jobb. Bob ugyanezt igazi táblán, lépésről lépésre is megmutatja.</p>
+<div class="cta"><a class="btn" href="../play/"><span lang="en">Play now, free</span><span lang="hu">Játssz most, ingyen</span></a></div></div>
+</main>
+<footer><div class="w"><span><a href="../../">Gabko</a> © 2026 <span lang="en">Gábor Kozma</span><span lang="hu">Kozma Gábor</span></span><a href="../play/"><span lang="en">Play</span><span lang="hu">Játék</span></a><a href="../privacy.html"><span lang="en">Privacy policy</span><span lang="hu">Adatvédelmi nyilatkozat</span></a><a href="mailto:kozmagabor001@gmail.com"><span lang="en">Contact</span><span lang="hu">Kapcsolat</span></a></div></footer>
+<script>
+(function(){var r=document.documentElement,l;
+function set(x){l=x;r.lang=x;r.dataset.l=x;document.title=x==='hu'?'A sakk szabályai kezdőknek · Bob Chess':'Chess rules for beginners · Bob Chess'}
+try{l=localStorage.getItem('bobchess.site.lang')}catch(e){}
+set(l||(/^hu/i.test(navigator.language||'')?'hu':'en'));
+document.getElementById('lang').onclick=function(){set(l==='hu'?'en':'hu');try{localStorage.setItem('bobchess.site.lang',l)}catch(e){}};
+})();
+</script>
+</body>
+</html>
