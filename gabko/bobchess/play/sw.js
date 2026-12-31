@@ -1,9 +1,9 @@
 /* Bob Chess – service worker: az alkalmazás minden fájlja helyben, offline is elérhető.
    Reklám-, fizetési és egyéb külső kéréseket NEM kezel (azok kiesése nem érinti a sakkot). */
-var VERSION = 'bobchess-v17';
+var VERSION = 'bobchess-v18';
 var ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
-  'js/config.js', 'js/i18n.js', 'js/lang/en.js', 'js/lang/de.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/hi.js', 'js/chess.js', 'js/ai.js', 'js/analysis.js', 'js/engine.js', 'js/engine-worker.js',
+  'js/koltozes.js', 'js/config.js', 'js/i18n.js', 'js/lang/en.js', 'js/lang/de.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/hi.js', 'js/chess.js', 'js/ai.js', 'js/analysis.js', 'js/engine.js', 'js/engine-worker.js',
   'js/pieces.js', 'js/bob.js', 'js/talk.js', 'js/data-lessons.js', 'js/data-puzzles.js', 'js/data-puzzles-gen.js',
   'js/store.js', 'js/monetize.js', 'js/board.js', 'js/pwa.js', 'js/app.js',
   'css/fonts/nunito-latin-ext-400-normal.woff2', 'css/fonts/nunito-latin-400-normal.woff2', 'css/fonts/nunito-latin-ext-600-normal.woff2', 'css/fonts/nunito-latin-600-normal.woff2', 'css/fonts/nunito-latin-ext-700-normal.woff2', 'css/fonts/nunito-latin-700-normal.woff2', 'css/fonts/nunito-latin-ext-800-normal.woff2', 'css/fonts/nunito-latin-800-normal.woff2', 'css/fonts/cinzel-latin-ext-700-normal.woff2', 'css/fonts/cinzel-latin-700-normal.woff2', 'css/fonts/cinzel-latin-ext-800-normal.woff2', 'css/fonts/cinzel-latin-800-normal.woff2',
