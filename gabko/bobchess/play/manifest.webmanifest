@@ -1,0 +1,20 @@
+{
+  "name": "Bob Chess – Tanulj sakkozni Bobbal!",
+  "short_name": "Bob Chess",
+  "description": "Magyar sakkoktató Bobbal: leckék, feladatok, játék és elemzés – offline is.",
+  "lang": "hu",
+  "id": "./",
+  "start_url": "./index.html#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a111b",
+  "theme_color": "#0a111b",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
