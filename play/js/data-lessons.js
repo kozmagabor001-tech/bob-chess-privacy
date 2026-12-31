@@ -11,6 +11,16 @@
 
   BC.LESSONS = [
     {
+      id: 'cel', group: tr('Alapok'), title: tr('Mi a sakk?'), icon: '👋', desc: tr('Sosem játszottál még? Itt kezdd!'),
+      steps: [
+        { type: 'info', fen: START, text: tr('A sakkot ketten játsszák. Az egyik játékosé a világos sereg, a másiké a sötét. Felváltva léptek: egyszer te, egyszer az ellenfél, mindig egy figurával.') },
+        { type: 'info', fen: START, highlight: ['e1', 'e8'], text: tr('Mindkét seregnek van egy királya, itt megjelöltem őket. A cél: támadd meg az ellenfél királyát úgy, hogy ne tudjon megmenekülni. Ezt hívják mattnak, és aki ezt eléri, nyert.') },
+        { type: 'stars', fen: '8/8/8/8/8/8/4R3/8 w - - 0 1', stars: ['e6'], text: tr('Próbáld ki, hogyan kell lépni! Ez a toronyforma figura a bástya. Koppints rá, aztán koppints a csillagra.') },
+        { type: 'move', fen: 'k7/8/8/4p3/8/8/4R3/K7 w - - 0 1', goal: 'capture', accept: ['e2e5'], text: tr('Ha olyan mezőre lépsz, ahol az ellenfél figurája áll, azt LEÜTÖD: lekerül a tábláról, és te állsz a helyére. Üsd le a bástyával a sötét gyalogot!'), success: tr('Leütötted! Minél kevesebb figurája marad az ellenfélnek, annál könnyebb nyerni.') },
+        { type: 'move', fen: '6k1/5ppp/8/8/8/8/8/R5K1 w - - 0 1', goal: 'mate', text: tr('És most nyerd meg az első partidat! Vidd a bástyát egyenesen fölfelé, egészen a tábla tetejéig.'), success: tr('Matt, nyertél! A bástyád támadja a királyt, és ő nem tud elmenni: előtte a saját gyalogjai állnak, a legfelső sort pedig végig a bástyád őrzi.'), fail: tr('Majdnem! Egészen a legfelső sorig vidd a bástyát.') }
+      ]
+    },
+    {
       id: 'tabla', group: tr('Alapok'), title: tr('A sakktábla'), icon: '▦', desc: tr('Mezők, sorok, oszlopok – a csatatér.'),
       steps: [
         { type: 'info', fen: EMPTY, text: tr('Üdv az első leckén! A sakktábla 64 mezőből áll: 8 sorból és 8 oszlopból. A mezők felváltva világosak és sötétek.') },
@@ -24,7 +34,7 @@
     {
       id: 'bastya', group: tr('Alapok'), title: tr('A bástya'), icon: '♜', desc: tr('Egyenesen előre – ahogy egy rendes bástyához illik.'),
       steps: [
-        { type: 'info', fen: '8/8/8/8/3R4/8/8/8 w - - 0 1', arrows: [['d4', 'd8'], ['d4', 'd1'], ['d4', 'a4'], ['d4', 'h4']], text: tr('A bástya egyenes vonalban lép: előre, hátra vagy oldalra, akárhány mezőt. Értéke 5 gyalog.') },
+        { type: 'info', fen: '8/8/8/8/3R4/8/8/8 w - - 0 1', arrows: [['d4', 'd8'], ['d4', 'd1'], ['d4', 'a4'], ['d4', 'h4']], text: tr('A bástya egyenes vonalban lép: előre, hátra vagy oldalra, akárhány mezőt. Minden figura ér valamennyi pontot: a gyalog 1-et, a bástya 5-öt. Minél több a pont, annál jobban vigyázz rá!') },
         { type: 'stars', fen: '8/8/8/8/8/8/8/R7 w - - 0 1', stars: ['a6', 'f6', 'f2'], text: tr('Gyűjtsd össze a csillagokat a bástyával! Annyiszor léphetsz, ahányszor csak akarsz.') },
         { type: 'stars', fen: '8/8/8/8/P7/8/8/R7 w - - 0 1', only: 'R', stars: ['a8'], text: tr('A bástya nem ugorhat át más figurán. A saját gyalogod útban van – kerüld meg!') }
       ]
@@ -47,7 +57,7 @@
     {
       id: 'kiraly', group: tr('Alapok'), title: tr('A király'), icon: '♚', desc: tr('Lassú, de nélküle nincs játék. Higgy nekem, tudom.'),
       steps: [
-        { type: 'info', fen: '8/8/8/8/3K4/8/8/8 w - - 0 1', arrows: [['d4', 'd5'], ['d4', 'e5'], ['d4', 'e4'], ['d4', 'e3'], ['d4', 'd3'], ['d4', 'c3'], ['d4', 'c4'], ['d4', 'c5']], text: tr('A király bármelyik irányba léphet, de csak egy mezőt. Ő a legfontosabb figura: ha elveszik, vége a játéknak.') },
+        { type: 'info', fen: '8/8/8/8/3K4/8/8/8 w - - 0 1', arrows: [['d4', 'd5'], ['d4', 'e5'], ['d4', 'e4'], ['d4', 'e3'], ['d4', 'd3'], ['d4', 'c3'], ['d4', 'c4'], ['d4', 'c5']], text: tr('A király bármelyik irányba léphet, de csak egy mezőt. Ő a legfontosabb figura: ha megtámadják, és nem tud megmenekülni, elvesztetted a partit.') },
         { type: 'stars', fen: '8/8/8/8/8/8/8/4K3 w - - 0 1', stars: ['e3', 'g3', 'f5'], text: tr('Sétáltasd meg a királyt, és gyűjtsd össze a csillagokat!') },
         { type: 'move', fen: '4k3/8/8/8/8/8/r7/4K3 w - - 0 1', goal: 'any', text: tr('A király sosem léphet olyan mezőre, amit az ellenfél támad. A fekete bástya a 2. sort őrzi – lépj biztonságos mezőre!'), success: tr('Pontosan! A király csak biztonságos mezőre léphet.') }
       ]
@@ -74,13 +84,13 @@
         { type: 'info', fen: '8/8/8/8/8/8/8/8 w - - 0 1', text: tr('A figurák értéke gyalogban mérve: gyalog = 1, huszár = 3, futó = 3, bástya = 5, vezér = 9. A király felbecsülhetetlen!') },
         { type: 'quiz', text: tr('Melyik ér többet?'), options: [{ t: tr('Egy bástya (5)'), ok: true }, { t: tr('Egy huszár és egy gyalog (3 + 1)'), ok: false }], explain: tr('A bástya 5-öt ér, a huszár és a gyalog együtt 4-et. Apró különbség, de számít!') },
         { type: 'move', fen: '4k3/4n3/8/8/q3R3/8/8/4K3 w - - 0 1', goal: 'capture', accept: ['e4a4'], text: tr('Két figurát is leüthetsz a bástyával. Melyiket érdemes?'), success: tr('Így van! A vezér 9-et ér, a huszár csak 3-at.'), fail: tr('Ütöttél, de volt értékesebb célpont is! Próbáld újra.') },
-        { type: 'move', fen: '4k3/2p5/3n4/8/6b1/8/8/3Q2K1 w - - 0 1', goal: 'capture', accept: ['d1g4'], text: tr('Vigyázz: nem minden ütés jó! Csak olyat üss, amit nem vesznek vissza drágán.'), success: tr('Okos! A futó védtelen volt, a huszárt viszont a c7-es gyalog védte.'), fail: tr('Hoppá – ezt a figurát védik! Visszaütés után rosszabbul járnál.') }
+        { type: 'move', fen: '4k3/2p5/3n4/8/6b1/8/8/3Q2K1 w - - 0 1', goal: 'capture', accept: ['d1g4'], text: tr('Vigyázz: nem minden ütés jó! Ha egy figurát egy másik véd, akkor visszaütnek, és te is veszítesz. A vezéreddel most két figurát is leüthetsz. Melyiket nem védi senki?'), success: tr('Okos! A futó védtelen volt, a huszárt viszont a c7-es gyalog védte.'), fail: tr('Hoppá, ezt a huszárt a c7-es gyalog védi! Kapnál 3 pontot, de a gyalog leütné a 9 pontos vezéredet.') }
       ]
     },
     {
       id: 'sakk', group: tr('Szabályok'), title: tr('Sakk!'), icon: '⚠️', desc: tr('Amikor a királyt támadják.'),
       steps: [
-        { type: 'info', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', text: tr('Ha egy figura a királyt támadja, azt SAKKNAK hívjuk. A sakkot mindig azonnal el kell hárítani.') },
+        { type: 'info', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', text: tr('Ha egy figura a királyt támadja, azt SAKKNAK hívjuk. Olyan, mint egy figyelmeztetés: „mindjárt elkaplak!” Ilyenkor rögtön meg kell menteni a királyt, mást nem léphetsz.') },
         { type: 'move', fen: '4k3/8/8/8/8/8/8/R3K3 w - - 0 1', goal: 'check', text: tr('Adj sakkot a sötét királynak a bástyáddal!'), success: tr('Sakk! A sötét király most kénytelen menekülni.'), fail: tr('Ez nem sakk. Olyan mezőre lépj, ahonnan a bástya támadja a királyt!') },
         { type: 'info', fen: '4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1', arrows: [['e8', 'e1']], text: tr('Sakkból háromféleképpen lehet kijutni: 1) ellépsz a királlyal, 2) közé lépsz egy figurával, 3) leütöd a támadót.') },
         { type: 'move', fen: '4r1k1/8/8/8/8/8/3B4/4K3 w - - 0 1', goal: 'any', text: tr('Sakkban vagy! Hárítsd el bármelyik módon.'), success: tr('Megmenekültél! A király újra biztonságban.') },
@@ -99,7 +109,7 @@
     {
       id: 'kulonleges', group: tr('Szabályok'), title: tr('Különleges lépések'), icon: '✨', desc: tr('Sáncolás, en passant, átváltozás.'),
       steps: [
-        { type: 'info', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', arrows: [['e1', 'g1'], ['h1', 'f1']], text: tr('SÁNCOLÁS: a király kettőt lép a bástya felé, a bástya átugrik mellé. Feltétel: egyikük sem lépett még, köztük üres a sor, és a király nem áll, nem halad át és nem érkezik sakkba.') },
+        { type: 'info', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', arrows: [['e1', 'g1'], ['h1', 'f1']], text: tr('SÁNCOLÁS: az egyetlen lépés, amikor két figurád mozog egyszerre. A király kettőt lép a bástya felé, a bástya pedig átugrik a túloldalára. Így a király biztonságba kerül. Csak akkor lehet, ha még egyikük sem lépett, üres köztük a sor, és a királyt sem most, sem útközben nem támadják.') },
         { type: 'move', fen: 'r3k2r/pppppppp/8/8/8/8/PPPPPPPP/R3K2R w KQkq - 0 1', goal: 'castle', text: tr('Sáncolj! Fogd meg a királyt, és lépj vele két mezőt valamelyik bástya felé.'), success: tr('Tökéletes! A király most biztonságban pihenhet a sarokban.') },
         { type: 'info', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', arrows: [['e5', 'd6']], text: tr('EN PASSANT („menet közben”): ha az ellenfél gyalogja kettőt lépve melléd ér, rögtön a következő lépésben leütheted, mintha csak egyet lépett volna.') },
         { type: 'move', fen: '4k3/8/8/3pP3/8/8/8/4K3 w - d6 0 1', goal: 'ep', text: tr('A sötét gyalog épp most lépett d7-ről d5-re. Üsd le en passant!'), success: tr('En passant! Most már igazi sakkozó vagy – ezt sokan nem is ismerik.') },
@@ -117,10 +127,10 @@
     {
       id: 'megnyitas', group: tr('Stratégia és taktika'), title: tr('Megnyitási alapelvek'), icon: '🏰', desc: tr('Centrum, fejlesztés, sáncolás.'),
       steps: [
-        { type: 'info', fen: START, highlight: ['d4', 'e4', 'd5', 'e5'], text: tr('A megnyitás három aranyszabálya: 1) foglald el a centrumot, 2) fejleszd a huszárokat és futókat, 3) sáncolj korán.') },
-        { type: 'move', fen: START, goal: 'any', accept: ['e2e4', 'd2d4'], text: tr('Foglald el a centrumot egy gyaloggal!'), success: tr('Remek kezdés! A centrum a tábla szíve.'), fail: tr('Ez nem a centrum közepe. Próbáld a d vagy e gyaloggal, két mezőt lépve!') },
-        { type: 'move', fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2', goal: 'any', accept: ['g1f3', 'b1c3'], text: tr('Most fejlessz egy huszárt a centrum felé!'), success: tr('Szép! A huszár a centrum felé néz – ott a helye.'), fail: tr('Huszárral fejlessz, a centrum felé (f3 vagy c3)!') },
-        { type: 'move', fen: 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', goal: 'castle', text: tr('A figuráid kint vannak. Itt az ideje biztonságba helyezni a királyt!'), success: tr('Így kell ezt! Fejlesztés, centrum, sáncolás – mint a tankönyvben.') },
+        { type: 'info', fen: START, highlight: ['d4', 'e4', 'd5', 'e5'], text: tr('A parti elején három dologra figyelj: 1) lépj gyaloggal a tábla közepére, a megjelölt mezőkre, 2) hozd ki a huszárokat és a futókat a hátsó sorból, 3) sáncolj, hogy a király biztonságban legyen. Miért? Mert a figurák középről sokfelé léphetnek, a hátsó sorban viszont csak várakoznak.') },
+        { type: 'move', fen: START, goal: 'any', accept: ['e2e4', 'd2d4'], text: tr('Lépj egy gyaloggal a tábla közepére! Ezzel utat nyitsz egy futónak és a vezérnek is.'), success: tr('Remek kezdés! A gyalog mögül most már ki tud jönni a futó és a vezér.'), fail: tr('Nem ez az. Lépj kettőt előre a d vagy az e oszlopban álló gyaloggal!') },
+        { type: 'move', fen: 'rnbqkbnr/pppp1ppp/8/4p3/4P3/8/PPPP1PPP/RNBQKBNR w KQkq e6 0 2', goal: 'any', accept: ['g1f3', 'b1c3'], text: tr('Most hozz ki egy huszárt a tábla közepe felé! Onnan több mezőre tud ugrani, mint a tábla széléről.'), success: tr('Szép! A huszár innen a tábla közepére is oda tud ugrani.'), fail: tr('Huszárral lépj, a tábla közepe felé: az f3-ra vagy a c3-ra!') },
+        { type: 'move', fen: 'r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4', goal: 'castle', text: tr('A huszárod és a futód már kint van, ezért a király és a bástya között üres a sor. Sáncolj, hogy a király biztonságba kerüljön!'), success: tr('Így kell ezt! A királyt most a gyalogok védik, a bástya pedig játékba lépett.') },
         { type: 'quiz', text: tr('Melyik NEM jó megnyitási szokás?'), options: [{ t: tr('Korán kihozni a vezért, és sokat lépni vele'), ok: true }, { t: tr('Huszárokat és futókat fejleszteni'), ok: false }, { t: tr('Sáncolni a király biztonságáért'), ok: false }], explain: tr('A korán kihozott vezért az ellenfél figurái kergetik, és közben ő fejlődik. A vezér a parti ászlapja – ne játszd ki túl korán!') }
       ]
     },
@@ -170,7 +180,7 @@
       id: 'oppozicio', group: tr('Végjáték'), title: tr('A király a végjátékban'), icon: '🤴', desc: tr('A végjátékban a király harcos.'),
       steps: [
         { type: 'info', fen: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1', text: tr('A végjátékban a király erős harcos: a középre kell vinni, és a gyalog ELŐTT kell haladnia, hogy utat nyisson neki.') },
-        { type: 'info', fen: '4k3/8/4K3/8/4P3/8/8/8 b - - 0 1', arrows: [['e6', 'e8']], text: tr('OPPOZÍCIÓ: amikor a két király egy mezőnyi távolságra néz farkasszemet, az kerül előnybe, akinek NEM kell lépnie. A másik kénytelen utat adni.') },
+        { type: 'info', fen: '4k3/8/4K3/8/4P3/8/8/8 b - - 0 1', arrows: [['e6', 'e8']], text: tr('OPPOZÍCIÓ: a két király szemben áll, és csak egy üres mező van köztük. Egymás mellé nem léphetnek, ezért akinek lépnie kell, az kénytelen félreállni. Itt sötét jön, tehát ő ad utat.') },
         { type: 'play', fen: '4k3/8/8/4K3/4P3/8/8/8 w - - 0 1', goal: 'promote', maxMoves: 15, text: tr('Vidd be a gyalogot vezérré! Tipp: a király menjen előre, a gyalog csak utána. Ha elakadsz, kérj tippet.'), success: tr('Kiváló végjátéktechnika! Ezt sok klubjátékos sem tudja.') }
       ]
     }

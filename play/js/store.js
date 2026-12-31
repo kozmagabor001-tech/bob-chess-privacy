@@ -7,11 +7,11 @@
 
   var WEAK_META = {
     hanging: { name: tr('Védtelenül hagyott figurák'), desc: tr('Lépés után ütésben hagysz figurát, amit az ellenfél ingyen elvihet.'), tip: tr('Minden lépés előtt kérdezd meg: mit üthet le most az ellenfél?'), lessons: ['utes'], themes: ['hanging', 'tactic'] },
-    missedTactic: { name: tr('Kihagyott taktikák'), desc: tr('Az ellenfél hibázott, de nem használtad ki: volt anyagnyerő villa, kötés vagy ütés.'), tip: tr('Keresd a sakkokat, ütéseket és fenyegetéseket – ebben a sorrendben.'), lessons: ['villa', 'kotes'], themes: ['fork', 'pin', 'tactic'] },
+    missedTactic: { name: tr('Kihagyott taktikák'), desc: tr('Az ellenfél hibázott, de nem használtad ki: elnyerhettél volna egy figurát.'), tip: tr('Keresd a sakkokat, ütéseket és fenyegetéseket – ebben a sorrendben.'), lessons: ['villa', 'kotes'], themes: ['fork', 'pin', 'tactic'] },
     missedMate: { name: tr('Kihagyott mattok'), desc: tr('Matt volt a táblán, de elsiklottál felette.'), tip: tr('Ha az ellenséges király gyengén védett, nézd végig az összes sakkot!'), lessons: ['matt'], themes: ['mate1', 'mate2'] },
     allowMate: { name: tr('Királybiztonság'), desc: tr('Olyan lépést tettél, ami után mattot kaphattál.'), tip: tr('Sáncolj időben, és figyeld az ellenfél sakkjait!'), lessons: ['sakk', 'kulonleges', 'megnyitas'], themes: ['mate1', 'mate2'] },
-    opening: { name: tr('Megnyitás'), desc: tr('Az első lépésekben pontatlanul játszol.'), tip: tr('Centrum, fejlesztés, sáncolás – és ne lépj kétszer ugyanazzal a figurával!'), lessons: ['megnyitas'], themes: ['hanging'] },
-    endgame: { name: tr('Végjáték'), desc: tr('Kevés figuránál pontatlanul játszol.'), tip: tr('A végjátékban a király harcos figura: vidd a centrumba!'), lessons: ['vegjatek', 'patt'], themes: ['endgame', 'mate1'] }
+    opening: { name: tr('Megnyitás'), desc: tr('Az első lépésekben pontatlanul játszol.'), tip: tr('Gyaloggal a tábla közepére, huszárok és futók ki a hátsó sorból, aztán sáncolj – és ne lépj kétszer ugyanazzal a figurával!'), lessons: ['megnyitas'], themes: ['hanging'] },
+    endgame: { name: tr('Végjáték'), desc: tr('Kevés figuránál pontatlanul játszol.'), tip: tr('A parti végén a király is harcol: vidd a tábla közepe felé!'), lessons: ['vegjatek', 'patt'], themes: ['endgame', 'mate1'] }
   };
 
   function defaults() {

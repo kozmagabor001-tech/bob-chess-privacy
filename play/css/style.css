@@ -624,3 +624,9 @@ html.native-ads body { padding-bottom: calc(var(--ad-total, calc(var(--sys-b, 0p
   body.focus-mode .arena-side { max-height: calc(100vh - 58px - var(--sys-b, 0px)); overflow-y: auto; }
   body.focus-mode .side-btns { bottom: 0; margin-top: auto; }
 }
+/* alacsony telefon: a hosszabb magyarázatok is kiférjenek a gombsor fölé */
+@media (max-width: 900px) and (orientation: portrait) and (max-height: 760px) {
+  body.focus-mode .bobbox { grid-template-columns: 44px 1fr; }
+  body.focus-mode .bobbox .bob-av { width: 44px; }
+  body.focus-mode .bobbox .bubble { font-size: 13.5px; line-height: 1.32; padding: 6px 10px; }
+}

@@ -216,9 +216,9 @@
       b.onclick = function () {
         var o = opts[+b.dataset.i], p = P();
         p.onboarded = true; p.startLevel = o.lvl; p.settings.botLevel = o.bot; S.save();
-        var msg = o.lvl <= 1 ? tr('Remek! Akkor kezdjük az alapoktól – a sakktáblával.') : o.lvl === 2 ? tr('Nagyszerű! Játsszunk, és közben megkeressük, hol hibázol.') : tr('Komoly szándék! Feladatokkal és elemzéssel fogunk dolgozni.');
+        var msg = o.lvl === 0 ? tr('Remek! Akkor a legelején kezdjük: mi is az a sakk?') : o.lvl === 1 ? tr('Remek! Akkor kezdjük az alapoktól – a sakktáblával.') : o.lvl === 2 ? tr('Nagyszerű! Játsszunk, és közben megkeressük, hol hibázol.') : tr('Komoly szándék! Feladatokkal és elemzéssel fogunk dolgozni.');
         bob.say(msg, 'laugh');
-        later(function () { go(o.lvl <= 1 ? '#/lecke/tabla' : '#/'); }, 1100);
+        later(function () { go(o.lvl === 0 ? '#/lecke/cel' : o.lvl === 1 ? '#/lecke/tabla' : '#/'); }, 1100);
       };
     });
     return null;
@@ -508,7 +508,7 @@
       $('#pzTitle').textContent = tr('Feladat {i} / {n}', { i: i + 1, n: queue.length }) + (pz.title ? ' – ' + pz.title : '');
       var th = BC.PUZZLE_THEMES[pz.theme];
       $('#turnChip').innerHTML = '<span class="dot ' + (pos.turn ? 'b' : 'w') + '"></span>' + (pos.turn ? tr('Sötét') : tr('Világos')) + tr(' lép · <b>') + esc(th.name) + '</b>' + (pz.n > 1 && pz.theme !== 'mate2' ? ' · ' + pz.n + tr(' lépés') : '');
-      var goal = pz.theme === 'mate1' ? tr('Adj mattot egy lépésben!') : pz.theme === 'mate2' ? tr('Adj mattot két lépésben!') : pz.theme === 'endgame' ? tr('Találd meg a nyerő folytatást!') : tr('Nyerj anyagot!');
+      var goal = pz.theme === 'mate1' ? tr('Adj mattot egy lépésben!') : pz.theme === 'mate2' ? tr('Adj mattot két lépésben!') : pz.theme === 'endgame' ? tr('Találd meg a nyerő folytatást!') : tr('Nyerj el egy figurát!');
       bob.say('<b>' + goal + '</b> ' + BC.Talk.line('puzzleStart', robert()), 'think');
       $('#bNext').disabled = false; $('#bNext').classList.remove('glow'); $('#bNext').textContent = i < queue.length - 1 ? tr('Kihagyom →') : tr('Vége');
     }
@@ -518,13 +518,18 @@
       return BC.Engine.search(pos, { depth: 5, time: 900 }).then(function (r) { return r && r.move; });
     }
 
-    function finish() {
+    // Bob elmondja, miért jó az épp meglépett lépés
+    function whyHTML(p, m) {
+      var mate = pz.theme === 'mate1' || pz.theme === 'mate2', w = A.because(A.describe(p, m, mate ? AI.MATE - 1 : null));
+      return w ? ' <small class="why">' + esc(w) + '</small>' : '';
+    }
+    function finish(why) {
       solved = true; busy = false; board.setInteractive(false);
       var again = recorded, first = again ? false : S.recordPuzzle(pz, !usedSol, firstTry && !usedSol);
       recorded = true;
       var xp = usedSol || again ? 0 : first ? Math.max(5, (firstTry ? 22 + 6 * pz.level : 10) - 6 * hints) : 3;
       if (xp) giveXP(xp, tr('Feladat'));
-      bob.say(usedSol ? tr('Most már látod a megoldást. Legközelebb egyedül is menni fog!') : BC.Talk.line('puzzleSolved', robert()), usedSol ? 'wink' : 'laugh');
+      bob.say((usedSol ? tr('Most már látod a megoldást. Legközelebb egyedül is menni fog!') : BC.Talk.line('puzzleSolved', robert())) + (why || ''), usedSol ? 'wink' : 'laugh');
       if (!usedSol && firstTry && !again) confetti();
       $('#bNext').textContent = qi < queue.length - 1 ? tr('Következő →') : tr('Befejezés ✓');
       $('#bNext').classList.add('glow');
@@ -566,26 +571,28 @@
         if (!a.ok) {
           firstTry = false;
           board.flash(C.sqName(m.to), 'bad');
-          bob.say(BC.Talk.line('puzzleWrong', robert()), 'worried');
+          pos.unmake(); var dg = A.danger(pos, m); pos.make(m);
+          bob.say(BC.Talk.line('puzzleWrong', robert()) + (dg ? ' <small class="why">' + esc(dg) + '</small>' : ''), 'worried');
           T(function () { pos.unmake(); board.setPosition(pos, null, true); busy = false; }, 900);
           return;
         }
         if (!a.line) onLine = false;
+        pos.unmake(); var why = whyHTML(pos, m); pos.make(m);
         ply++; remaining--;
         board.flash(C.sqName(m.to), 'good');
-        if (pos.status().reason === 'checkmate' || remaining <= 0 || pos.status().over) { finish(); return; }
-        bob.say(BC.Talk.line('stepOk', robert()) + tr(' Most az ellenfél lép...'), 'happy');
+        if (pos.status().reason === 'checkmate' || remaining <= 0 || pos.status().over) { finish(why); return; }
+        bob.say(BC.Talk.line('stepOk', robert()) + why + tr(' Most az ellenfél lép...'), 'happy');
         var reply = onLine && pz.sol[ply] ? pos.moveFromUci(pz.sol[ply]) : null;
         var wait = reply ? Promise.resolve(reply) : (onLine = false, BC.Engine.search(pos, { depth: 4, time: 800 }).then(function (r) { return r && r.move; }));
         wait.then(function (rep) {
           if (!alive() || myGen !== gen) return;
           T(function () {
             if (!alive() || myGen !== gen) return;
-            if (!rep) { finish(); return; }
+            if (!rep) { finish(why); return; }
             pos.make(rep); ply++;
             board.setPosition(pos, rep);
             busy = false;
-            bob.say(tr('Folytasd! Mi a következő lépés?'), 'think');
+            bob.say(BC.Talk.line('stepOk', robert()) + why + ' ' + tr('Folytasd! Mi a következő lépés?'), 'think');
           }, 500);
         });
       });
@@ -611,7 +618,7 @@
         if (!m || !alive() || myGen !== gen || busy || solved || pos.fen() !== fen) return;
         usedSol = true;
         board.setArrows([[m.from, m.to, 'blue']]);
-        bob.say(tr('A megoldás: <b>') + esc(A.plain(pos, m)) + tr('</b>. Lépd meg te!'), 'wink');
+        bob.say(tr('A megoldás: <b>') + esc(A.plain(pos, m)) + tr('</b>. Lépd meg te!') + whyHTML(pos, m), 'wink');
       });
     };
     $('#bRetry').onclick = function () { load(qi, true); };
@@ -766,14 +773,14 @@
       if (r) { bubble.setAttribute('role', 'button'); bubble.tabIndex = 0; }
       else { bubble.removeAttribute('role'); bubble.removeAttribute('tabindex'); bob.extra.innerHTML = ''; }
     }
-    function sayReview() { bob.say(review.text, review.mood, '<div class="tap">👆 ' + tr('Koppints ide: megmutatom, mit kellett volna lépni!') + '</div>'); }
+    function sayReview() { bob.say(review.text, review.mood, '<div class="tap">👆 ' + tr('Koppints ide: megmutatom a jobb lépést, és azt is, miért jobb!') + '</div>'); }
     function openReview() {
       reviewing = true;
       board.setMarks({});
       board.setPosition(review.pos, review.prev, true);
       board.setArrows([[review.played.from, review.played.to, 'red'], [review.best.from, review.best.to, 'blue']]);
       if (board.el.scrollIntoView) board.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      bob.say(tr('Ezt lépted: <b>{played}</b> (piros nyíl).<br>Ezt kellett volna: <b>{best}</b> (kék nyíl).', { played: esc(A.plain(review.pos, review.played)), best: esc(A.plain(review.pos, review.best)) }), 'think',
+      bob.say(tr('Ezt lépted: <b>{played}</b> (piros nyíl).<br>Ezt kellett volna: <b>{best}</b> (kék nyíl).', { played: esc(A.plain(review.pos, review.played)), best: esc(A.plain(review.pos, review.best)) }) + (function (w) { return w ? ' <small class="why">' + esc(w) + '</small>' : ''; })(A.because(A.describe(review.pos, review.best, review.score)) || tr('A különbség itt csak pár lépés múlva látszik.')), 'think',
         '<div class="tap">↩ ' + tr('Koppints ide, és folytatjuk a partit!') + '</div>');
     }
     function closeReview() {
@@ -804,6 +811,7 @@
         var res = A.classify(snap, info, m, prev);
         res.bestSan = A.plain(snap, res.bestMove);
         res.explain = A.explain(snap, res, m);
+        var shortWhy = A.explain(snap, res, m, true);
         entry.res = res; entry.cr = compactRes(res);
         saveCurrent(g);
         renderMoves();
@@ -814,15 +822,15 @@
           var line = BC.Talk.line(res.cls, robert());
           if (res.isError) {
             // Nem blokkoló visszajelzés: a parti megy tovább, a jobb lépés a buborékra koppintva nézhető meg.
-            setReview({ pos: snap, prev: prev, played: m, best: res.bestMove, mood: BC.Talk.MOOD[res.cls], text: line + ' <small class="why">' + esc(res.explain) + '</small>' });
+            setReview({ pos: snap, prev: prev, played: m, best: res.bestMove, score: res.bestScore, mood: BC.Talk.MOOD[res.cls], text: line + ' <small class="why">' + esc(shortWhy) + '</small>' });
             sayReview();
             botTurn();
             return;
           }
           if (res.cls === 'inaccuracy') {
-            setReview({ pos: snap, prev: prev, played: m, best: res.bestMove, mood: BC.Talk.MOOD[res.cls], text: line + (res.explain ? ' <small class="why">' + esc(res.explain.split(tr(' A motor szerint'))[0]) + '</small>' : '') });
+            setReview({ pos: snap, prev: prev, played: m, best: res.bestMove, score: res.bestScore, mood: BC.Talk.MOOD[res.cls], text: line + (shortWhy ? ' <small class="why">' + esc(shortWhy) + '</small>' : '') });
             sayReview();
-          } else bob.say(line, BC.Talk.MOOD[res.cls]);
+          } else bob.say(line + (res.explain ? ' <small class="why">' + esc(res.explain) + '</small>' : ''), BC.Talk.MOOD[res.cls]);
           if (res.cls === 'brilliant') confetti();
         } else if (m.captured && Math.random() < 0.6) bob.say(BC.Talk.line('playerCapture', robert()), 'worried');
         else if (pos.inCheck(pos.turn) && Math.random() < 0.7) bob.say(BC.Talk.line('playerCheck', robert()), 'shocked');
@@ -1125,7 +1133,7 @@
           var st = pos.status();
           var diff = (pos.turn === start.turn ? 1 : -1) * AI.materialEval(pos) - before;
           var msg = st.reason === 'checkmate' ? tr('Ez matthoz vezet! Ezt a lépést kerüld.')
-            : diff <= -250 ? tr('Nézd: pár lépés múlva anyagot veszítesz (kb. {n} gyalognyit). Ezért volt rossz.', { n: Math.round(-diff / 100) })
+            : diff <= -250 ? tr('Nézd: pár lépés múlva figurát veszítesz (kb. {n} pontot). Ezért volt rossz.', { n: Math.round(-diff / 100) })
             : tr('Az állás romlik: az ellenfél szépen kihasználja a lépésedet. Próbáld a jobb lépést!');
           mb.say(msg, 'wink');
           timers.push(setTimeout(function () { if (ok()) { var bm = start.moveFromUci(mo.e.r.best); board.setPosition(start, null, true); if (bm) board.setArrows([[bm.from, bm.to, 'blue']]); } }, 2600));

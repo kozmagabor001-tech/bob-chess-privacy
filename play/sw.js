@@ -1,6 +1,6 @@
 /* Bob Chess – service worker: az alkalmazás minden fájlja helyben, offline is elérhető.
    Reklám-, fizetési és egyéb külső kéréseket NEM kezel (azok kiesése nem érinti a sakkot). */
-var VERSION = 'bobchess-v16';
+var VERSION = 'bobchess-v17';
 var ASSETS = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'js/config.js', 'js/i18n.js', 'js/lang/en.js', 'js/lang/de.js', 'js/lang/es.js', 'js/lang/pt.js', 'js/lang/hi.js', 'js/chess.js', 'js/ai.js', 'js/analysis.js', 'js/engine.js', 'js/engine-worker.js',
